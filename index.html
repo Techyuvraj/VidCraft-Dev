@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Creation Course</title>
+    <meta name="description" content="Learn how to script, generate, edit, and publish AI-powered videos with a practical step-by-step course.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AIVidCourse
+            </a>
+
+            <button id="nav-menu-toggle" class="nav-menu-toggle" type="button" aria-expanded="false"
+                aria-controls="nav-menu" aria-label="Open navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div id="nav-menu" class="nav-menu">
+                <!-- Guest State -->
+                <div class="nav-actions">
+                    <button id="nav-login-btn" class="btn btn-outline">Login</button>
+                    <button id="nav-enroll-btn" class="btn btn-primary open-payment-modal">Enroll Now</button>
+
+                    <!-- Auth State (Hidden by default) -->
+                    <div id="nav-user-profile" style="display: none; align-items: center; gap: 1rem;">
+                        <span id="user-greeting" style="font-weight: 500; color: var(--dark);">Hi, User</span>
+                        <button id="nav-logout-btn" class="btn btn-outline btn-sm"><i
+                                class="fa-solid fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <span class="badge">New Course 2026</span>
+            <h1>Master AI Video Creation</h1>
+            <p>Learn how to turn ideas into polished AI videos using scripting, voice generation, image prompts,
+                editing workflows, and publishing systems that save hours of manual work.</p>
+            <div class="hero-buttons">
+                <button id="hero-cta-btn" class="btn btn-primary open-payment-modal">Enroll Now <i
+                        class="fa-solid fa-arrow-right"></i></button>
+                <a href="#overview" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="hero-highlights">
+                <div class="highlight-pill">
+                    <i class="fa-solid fa-play-circle"></i>
+                    <span>32 guided lessons</span>
+                </div>
+                <div class="highlight-pill">
+                    <i class="fa-solid fa-film"></i>
+                    <span>Project-based video workflow</span>
+                </div>
+                <div class="highlight-pill">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Prompt packs and templates</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Course Overview -->
+    <section class="overview" id="overview">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>AI Workflow</h3>
+                    <p>Learn the full AI video pipeline from idea generation to export-ready content.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>20+ Hours</h3>
+                    <p>In-depth lessons covering prompts, tools, editing, and delivery.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3>Creator Friendly</h3>
+                    <p>Built for beginners, freelancers, educators, and content creators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCKED CONTENT CONTAINER -->
+    <div id="locked-content" style="display: none;">
+
+        <!-- Video Player Section -->
+        <section class="video-section" id="video-player">
+            <div class="container">
+                <h2 class="section-title">Course Player</h2>
+                <div class="player-grid">
+                    <!-- Main Video Area -->
+                    <div class="main-video">
+                        <div class="video-wrapper">
+                            <!-- Using a dummy video for demonstration. In prod, use real paths or YouTube embeds -->
+                            <video id="main-video" controls poster="assets/images/video-thumb.png">
+                                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="video-info">
+                            <h2 id="video-title">Introduction to AI Video Creation</h2>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> Module 1</span>
+                                <a href="assets/docs/course-syllabus.pdf" target="_blank" class="download-link">
+                                    <i class="fa-solid fa-file-pdf"></i> Download Guide
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Playlist Sidebar -->
+                    <div class="playlist-sidebar">
+                        <div class="playlist-header">
+                            <h3>Course Content</h3>
+                            <span id="progress-text">1/5 Videos</span>
+                        </div>
+                        <ul class="playlist" id="playlist">
+                            <li class="playlist-item active" data-src="https://www.w3schools.com/html/mov_bbb.mp4"
+                                data-title="Introduction to AI Video Creation">
+                                <span class="play-icon"><i class="fa-solid fa-circle-play"></i></span>
+                                <div class="item-info">
+                                    <h4 class="item-title">1. Introduction to AI Video Creation</h4>
+                                    <span class="item-duration">09:45</span>
+                                </div>
+                            </li>
+                            <li class="playlist-item" data-src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+                                data-title="Choosing the Right AI Video Tools">
+                                <span class="play-icon"><i class="fa-regular fa-circle-play"></i></span>
+                                <div class="item-info">
+                                    <h4 class="item-title">2. Choosing the Right AI Video Tools</h4>
+                                    <span class="item-duration">14:20</span>
+                                </div>
+                            </li>
+                            <li class="playlist-item" data-src="https://www.w3schools.com/html/movie.mp4"
+                                data-title="Writing Prompts and Video Scripts">
+                                <span class="play-icon"><i class="fa-regular fa-circle-play"></i></span>
+                                <div class="item-info">
+                                    <h4 class="item-title">3. Writing Prompts and Video Scripts</h4>
+                                    <span class="item-duration">12:40</span>
+                                </div>
+                            </li>
+                            <li class="playlist-item" data-src="https://www.w3schools.com/html/mov_bbb.mp4"
+                                data-title="Editing AI Footage Like a Pro">
+                                <span class="play-icon"><i class="fa-regular fa-circle-play"></i></span>
+                                <div class="item-info">
+                                    <h4 class="item-title">4. Editing AI Footage Like a Pro</h4>
+                                    <span class="item-duration">18:10</span>
+                                </div>
+                            </li>
+                            <li class="playlist-item" data-src="https://media.w3.org/2010/05/sintel/trailer.mp4"
+                                data-title="Publishing Videos That Convert">
+                                <span class="play-icon"><i class="fa-regular fa-circle-play"></i></span>
+                                <div class="item-info">
+                                    <h4 class="item-title">5. Publishing Videos That Convert</h4>
+                                    <span class="item-duration">16:35</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Curriculum Accordion -->
+        <section class="curriculum" id="course-content">
+            <div class="container">
+                <h2 class="section-title">What You'll Learn</h2>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Module 1: AI Video Foundations</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="lesson-list">
+                                <li><i class="fa-solid fa-video"></i> Video: How AI Video Tools Work</li>
+                                <li><i class="fa-solid fa-video"></i> Video: Picking the Best Workflow for Your Niche</li>
+                                <li><i class="fa-solid fa-file-lines"></i> Reading: AI Creator Tool Stack Guide</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Module 2: Script, Prompt, and Voice</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="lesson-list">
+                                <li><i class="fa-solid fa-video"></i> Video: Writing High-Converting AI Scripts</li>
+                                <li><i class="fa-solid fa-video"></i> Video: Voiceover and Avatar Workflow</li>
+                                <li><i class="fa-solid fa-file-code"></i> Exercise: Create a 60-Second Short Script</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Module 3: Editing and Publishing</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="accordion-content">
+                            <ul class="lesson-list">
+                                <li><i class="fa-solid fa-video"></i> Video: Editing Pacing, Captions, and Hooks</li>
+                                <li><i class="fa-solid fa-video"></i> Video: Thumbnails, Titles, and Upload Strategy</li>
+                                <li><i class="fa-solid fa-file-zipper"></i> Project: Build a Full AI Video Campaign</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section class="resources" id="resources">
+            <div class="container">
+                <div class="resource-box">
+                    <div class="resource-text">
+                        <h3>Creator Resources</h3>
+                        <p>Download prompt packs, scripting templates, voiceover checklists, and workflow guides to
+                            speed up every video you create.</p>
+                    </div>
+                    <div class="resource-actions">
+                        <a href="assets/docs/course-syllabus.pdf" download class="btn btn-outline"
+                            title="Download Prompt Pack">
+                            <i class="fa-solid fa-file-pdf"></i> Prompt Pack
+                        </a>
+                        <a href="#" class="btn btn-outline" title="Download Workflow Assets">
+                            <i class="fa-solid fa-file-zipper"></i> Workflow Assets
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <!-- END LOCKED CONTENT -->
+
+    <!-- PAYWALL / PRICING SECTION -->
+    <section id="pricing-section" class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">Unlock Full Access</h2>
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Complete AI Video Creator Course</h3>
+                    <div class="price">
+                        <span class="currency">$</span>
+                        <span class="amount">49</span>
+                        <span class="period">/ one-time</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fa-solid fa-check-circle"></i> 20+ Hours of AI Video Training</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Prompt Templates and Script Frameworks</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Lifetime Access</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Creator Workflow Checklists</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Premium Support</li>
+                </ul>
+                <button class="btn btn-primary btn-lg btn-block open-payment-modal">Get Access Now</button>
+                <p class="money-back">30-Day Money-Back Guarantee</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal close-login">&times;</span>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to access your AI video creator course.</p>
+            </div>
+            <form id="login-form">
+                <div id="login-message" class="form-message" aria-live="polite"></div>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="text" id="login-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="********" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block login-btn">
+                    Login
+                </button>
+            </form>
+            <p class="form-switch">New here? <button type="button" id="open-register-from-login"
+                    class="text-link">Create an account</button></p>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal close-register">&times;</span>
+            <div class="modal-header">
+                <h2>Create Your Account</h2>
+                <p>Register to save your progress and unlock your AI video course.</p>
+            </div>
+            <form id="register-form">
+                <div id="register-message" class="form-message" aria-live="polite"></div>
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="text" id="register-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" placeholder="Minimum 6 characters" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block register-btn">
+                    Create Account
+                </button>
+            </form>
+            <p class="form-switch">Already registered? <button type="button" id="open-login-from-register"
+                    class="text-link">Login</button></p>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Secure Checkout</h2>
+                <p>Complete your purchase to unlock the AI video creation course.</p>
+            </div>
+            <form id="payment-form">
+                <div id="payment-message" class="form-message" aria-live="polite"></div>
+                <div class="form-group">
+                    <label for="card-name">Cardholder Name</label>
+                    <input type="text" id="card-name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <div class="input-icon">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvc">CVC</label>
+                        <input type="text" id="cvc" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="payment-total">
+                    <span>Total due:</span>
+                    <span class="total-amount">$49.00</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block payment-btn">
+                    <span class="btn-text">Pay Now</span>
+                    <i class="fa-solid fa-lock"></i>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                    <h3>AIVidCourse</h3>
+                    <p>&copy; 2026 AIVidCourse Studio. All rights reserved.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Support</a>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-github"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

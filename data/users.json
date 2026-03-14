@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "id": "df4c6d06-0b8f-4c07-bcf6-fa23efa8fe67",
+      "name": "dddd",
+      "email": "demo@gmail.com",
+      "passwordHash": "d7783dd860bc57eb65cf087f0227e7eb:2a9b2f534e38cc43584439b2ea1d9dd0a7d9430f1343b78ec928dea62149053e57137aa64a06f1a36358b15000695bff50517be456b0f788a34c00692a163a95",
+      "purchased": false,
+      "createdAt": "2026-03-12T14:00:17.803Z"
+    }
+  ]
+}
